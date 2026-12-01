@@ -6,16 +6,35 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
-    # A bumped dependency ships in the published package, so it earns a
-    # `fix:` release the same as any other bug fix (rules/releases.md's
-    # "Dependency bots" section) -- github-actions below stays `ci:`
-    # since it only changes the pipeline, never the artifact.
+    # A bump under `dependencies` changes what the published package pulls
+    # in, so it's `fix:` and cuts a release (rules/release-bots.md). One
+    # under `devDependencies` adds nothing to what users install, so it's
+    # `chore:` and cuts none. If a compiler or generator bump changes what
+    # gets published, turn off that pull request's auto-merge and squash it
+    # under a `fix:` subject.
+    #
+    # GitHub's options reference doesn't list bun for
+    # `prefix-development` or `dependency-type`, but pipeline-analytics gets
+    # both: https://github.com/alrayyes/pipeline-analytics/pull/788 is a
+    # development group titled `chore:`. github-actions below stays `ci:`
+    # since it only changes the pipeline.
     commit-message:
       prefix: fix
+      prefix-development: chore
+    # Split by dependency type as well: a group holding both kinds takes
+    # `prefix`, so a mixed one would release for a development-only bump.
     groups:
-      npm-minor-patch:
+      npm-prod-minor-patch:
+        dependency-type: production
         update-types: [minor, patch]
-      npm-major:
+      npm-prod-major:
+        dependency-type: production
+        update-types: [major]
+      npm-dev-minor-patch:
+        dependency-type: development
+        update-types: [minor, patch]
+      npm-dev-major:
+        dependency-type: development
         update-types: [major]
     ignore:
       # typescript 7's rewritten compiler API breaks openapi-typescript
