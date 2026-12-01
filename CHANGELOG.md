@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.8.5](https://github.com/alrayyes/pipeline-analytics-sdk-node/compare/v5.8.4...v5.8.5) (2026-12-01)
+
+
+### Bug Fixes
+
+* bump @biomejs/biome ([#147](https://github.com/alrayyes/pipeline-analytics-sdk-node/issues/147)) ([f6a23c3](https://github.com/alrayyes/pipeline-analytics-sdk-node/commit/f6a23c37aca55b55e626643e439ca13f3c9c9ef4))
+* bump @biomejs/biome ([#149](https://github.com/alrayyes/pipeline-analytics-sdk-node/issues/149)) ([145adc4](https://github.com/alrayyes/pipeline-analytics-sdk-node/commit/145adc46c55a2e6b66ac16ab12f89557d86d3854))
+
 ## [5.8.4](https://github.com/alrayyes/pipeline-analytics-sdk-node/compare/v5.8.3...v5.8.4) (2026-11-12)
 
 
