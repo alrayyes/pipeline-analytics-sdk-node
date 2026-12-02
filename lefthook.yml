@@ -4,7 +4,7 @@ pre-commit:
   parallel: false
   commands:
     gitleaks:
-      run: gitleaks git --staged --redact --no-banner
+      run: scripts/hook-tool.sh gitleaks git --staged --redact --no-banner
     biome:
       glob: "*.{js,ts,json}"
       run: bun x @biomejs/biome check --write --no-errors-on-unmatched {staged_files}
@@ -23,7 +23,7 @@ pre-push:
   parallel: false
   commands:
     gitleaks:
-      run: gitleaks git --redact --no-banner
+      run: scripts/hook-tool.sh gitleaks git --redact --no-banner
     biome-check:
       run: bun x @biomejs/biome check .
     sort-package-json-check:

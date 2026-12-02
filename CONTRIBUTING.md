@@ -10,7 +10,9 @@
   dependency bot actually working.
 - [lefthook](https://github.com/evilmartians/lefthook). `bun install` then
   `lefthook install` once, after cloning.
-- [gitleaks](https://github.com/gitleaks/gitleaks) on your `PATH`. It scans
+- [Docker](https://www.docker.com/), for gitleaks: the hooks run it from the image
+  pinned in `.github/workflows/gitleaks.yml` through `scripts/hook-tool.sh`, so
+  nothing else is installed and the hook fails if Docker is missing. It scans
   for committed secrets in the `pre-commit` and `pre-push` hooks and in CI
   (`.github/workflows/gitleaks.yml`), over the whole history each time.
 
