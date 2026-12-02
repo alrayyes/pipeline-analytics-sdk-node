@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.9.0](https://github.com/alrayyes/pipeline-analytics-sdk-node/compare/v5.8.5...v5.9.0) (2026-12-02)
+
+
+### Features
+
+* **spec:** regenerate types from pipeline-analytics openapi.yaml ([#164](https://github.com/alrayyes/pipeline-analytics-sdk-node/issues/164)) ([0f0dcf0](https://github.com/alrayyes/pipeline-analytics-sdk-node/commit/0f0dcf03abbd0b7d802f665aff47694f0c897d13))
+
 ## [5.8.5](https://github.com/alrayyes/pipeline-analytics-sdk-node/compare/v5.8.4...v5.8.5) (2026-12-01)
 
 
