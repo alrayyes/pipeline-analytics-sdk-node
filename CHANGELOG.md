@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.9.1](https://github.com/alrayyes/pipeline-analytics-sdk-node/compare/v5.9.0...v5.9.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* point Biome's $schema at the installed package ([#170](https://github.com/alrayyes/pipeline-analytics-sdk-node/issues/170)) ([14a8e8e](https://github.com/alrayyes/pipeline-analytics-sdk-node/commit/14a8e8e429a65dbd5cce5695ee49f451b9db88ee)), closes [#169](https://github.com/alrayyes/pipeline-analytics-sdk-node/issues/169)
+
 ## [5.9.0](https://github.com/alrayyes/pipeline-analytics-sdk-node/compare/v5.8.5...v5.9.0) (2026-12-02)
 
 
