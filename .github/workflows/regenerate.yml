@@ -13,6 +13,10 @@ jobs:
   regenerate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # Pinned by digest, run from the image (rules/linting.md, "Tools come from images").
+      # renovate: datasource=docker depName=tufin/oasdiff
+      OASDIFF_IMAGE: tufin/oasdiff:v1.32.1@sha256:3b14fe0112e5d1bf862f91ab234a4bcd161a3f399e98f8b0b665ce70857694ac
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -31,13 +35,6 @@ jobs:
         run: ./hack/fetch-spec.sh
       - name: Regenerate the types
         run: bun run generate
-      - name: Install oasdiff
-        run: |
-          curl -fsSL -o /tmp/oasdiff.tar.gz \
-            https://github.com/oasdiff/oasdiff/releases/download/v1.32.1/oasdiff_1.32.1_linux_amd64.tar.gz
-          echo "7c8939fc49b75ee11fec66a5b83b37a2fca6aee109fed85013b1ba2ac2a1ee7f  /tmp/oasdiff.tar.gz" | sha256sum -c -
-          tar -xzf /tmp/oasdiff.tar.gz -C /usr/local/bin oasdiff
-          chmod +x /usr/local/bin/oasdiff
       - name: Classify the spec change and build the commit message
         id: classify
         # rules/sdk-generation.md's "Versioning tracks the contract, not
@@ -49,6 +46,10 @@ jobs:
         # already knows what's actually breaking; a hand-rolled heuristic
         # would just be a worse copy of it.
         run: |
+          oasdiff() {
+            docker run --rm --user "$(id -u):$(id -g)" -v /tmp:/tmp -v "$PWD:/work" -w /work \
+              "$OASDIFF_IMAGE" "$@"
+          }
           set +e
           oasdiff breaking /tmp/openapi-before.yaml openapi/openapi.yaml \
             --fail-on ERR > /tmp/oasdiff-breaking.txt 2>&1
