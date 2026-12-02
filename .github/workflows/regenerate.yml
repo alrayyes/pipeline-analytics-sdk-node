@@ -73,7 +73,7 @@ jobs:
               # Wrapped: commitlint's footer-max-line-length is 100, and
               # oasdiff's lines are longer.
               fold -s -w 90 /tmp/oasdiff-breaking.txt
-            elif [ -n "$diff_json" ]; then
+            elif [ -n "$diff_json" ] && [ "$diff_json" != "{}" ]; then
               echo "feat(spec): regenerate types from pipeline-analytics openapi.yaml"
             else
               echo "chore(spec): regenerate types from pipeline-analytics openapi.yaml"
