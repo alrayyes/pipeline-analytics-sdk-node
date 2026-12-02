@@ -149,6 +149,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/forge-tokens/{tokenId}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Replace the token of tracked repositories with a saved one
+         * @description Session-only. Gives the saved token to every repository tracked on its forge and, for Forgejo, its instance. The forge is asked for each repository and its workflow runs with the token first, and one it refuses either for keeps its old token. Write permission isn't checked. Webhooks, webhook secrets and stored history are left alone. The next reconciliation uses the new token. A repository untracked while the request runs is left out of the results.
+         */
+        post: operations["applyForgeToken"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/repos/identifiers": {
         parameters: {
             query?: never;
@@ -854,7 +874,7 @@ export interface components {
             /** @description The stored token's display form, e.g. "****1234" (forge-ingestion/spec.md's "Credential storage" -- never the full value). */
             tokenMasked: string;
             ingestionStatus: components["schemas"]["IngestionStatus"];
-            /** @description Set when ingestionStatus is degraded. */
+            /** @description Set when ingestionStatus is degraded. A token the forge's error repeats reads "[redacted]". */
             ingestionStatusReason?: string;
         };
         RepoList: {
@@ -872,6 +892,15 @@ export interface components {
             forgejoInstanceUrl?: string;
             /** @description Last four characters only, e.g. "****1234". The token is never returned. */
             tokenMasked: string;
+        };
+        TokenReplacement: {
+            repoId: string;
+            /** @example alrayyes/pipeline-analytics */
+            identifier: string;
+            /** @description False when the repository kept its old token. */
+            replaced: boolean;
+            /** @description Why the repository kept its old token: the forge's error, with the token redacted. Absent when replaced. */
+            reason?: string;
         };
         SaveForgeTokenRequest: {
             forge: components["schemas"]["Forge"];
@@ -1540,6 +1569,32 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    applyForgeToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tokenId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description What happened to each repository, ordered by identifier. Empty when none is tracked on that forge and instance. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        results: components["schemas"]["TokenReplacement"][];
+                    };
+                };
             };
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
